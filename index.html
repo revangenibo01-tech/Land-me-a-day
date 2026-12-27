@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little question for you</title>
+<style>
+:root{--ink:#24313a;--muted:#71808a;--rose:#c98579;--rose2:#f3dfd9;--paper:#fffaf7}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,#f6e6e0,transparent 38%),linear-gradient(135deg,#f8f1ec,#e9eef0);font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+.card{width:min(100%,510px);min-height:550px;background:rgba(255,250,247,.96);border:1px solid #eadbd5;border-radius:28px;padding:clamp(26px,6vw,48px);box-shadow:0 24px 70px #38444a18;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.eyebrow{font:600 10px/1.4 Arial,sans-serif;letter-spacing:2.8px;color:var(--rose);text-align:center;text-transform:uppercase;margin-bottom:24px}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.08;font-weight:400;text-align:center;margin:0 0 18px;letter-spacing:-1.5px}
+p{font:15px/1.7 Arial,sans-serif;color:var(--muted);text-align:center;margin:0 auto 30px;max-width:340px}
+.heart{text-align:center;color:var(--rose);font-size:24px;margin:0 0 22px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button,.btn{border:0;border-radius:999px;padding:15px 28px;font:600 13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;transition:.2s;text-decoration:none}
+.primary{background:var(--rose);color:white;box-shadow:0 8px 20px #c9857933}.secondary{background:#f0e9e5;color:#58636a}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+.field{margin:0 0 20px}.field label{display:block;font:600 11px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8c7771;margin:0 0 9px}
+input,select,textarea{width:100%;padding:15px 16px;border:1px solid #e6d8d2;border-radius:13px;background:#fff;color:var(--ink);font:15px Arial,sans-serif;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c9857918}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}.back{background:transparent;color:#8a7770;padding-left:4px;padding-right:4px}
+.progress{display:flex;gap:6px;justify-content:center;margin:0 0 30px}.progress span{height:3px;width:30px;border-radius:8px;background:#eadbd5}.progress span.active{background:var(--rose)}
+.small{font:11px Arial,sans-serif;color:#9b9996;text-align:center;margin-top:28px}
+.hidden{display:none}.notice{font:13px/1.5 Arial,sans-serif;text-align:center;color:#a05e53;margin-top:14px}
+@media(max-width:420px){.card{min-height:calc(100vh - 44px);padding:28px 23px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="step0">
+    <div class="eyebrow">A little question for you</div>
+    <div class="heart">♡</div>
+    <h1>Land me a day.<br>Will you?</h1>
+    <p>I have a small proposition. Nothing complicated—just a chance to spend a little time together.</p>
+    <div class="actions">
+      <button class="primary" onclick="go(1)">YES, gladly</button>
+      <button class="secondary" onclick="noThanks()">No</button>
+    </div>
+    <div class="small">Made with a little courage & a little hope.</div>
+  </section>
+
+  <section id="step1" class="hidden">
+    <div class="eyebrow">01 — Pick a date</div><div class="progress"><span class="active"></span><span></span><span></span></div>
+    <h1>Date?</h1><p>Which day should we save for this little plan?</p>
+    <div class="field"><label for="date">Your preferred date</label><input id="date" type="date" required></div>
+    <div class="nav"><button class="back" onclick="go(0)">← Back</button><button class="primary" onclick="nextFromDate()">Continue →</button></div>
+    <div class="notice" id="dateError"></div>
+  </section>
+
+  <section id="step2" class="hidden">
+    <div class="eyebrow">02 — Pick a place</div><div class="progress"><span class="active"></span><span class="active"></span><span></span></div>
+    <h1>Where?</h1><p>Do you have a place in mind? I'm open to your suggestion.</p>
+    <div class="field"><label for="place">Your preferred place</label><input id="place" type="text" placeholder="A café, a park, somewhere nice…" maxlength="180"></div>
+    <div class="nav"><button class="back" onclick="go(1)">← Back</button><button class="primary" onclick="nextFromPlace()">Continue →</button></div>
+    <div class="notice" id="placeError"></div>
+  </section>
+
+  <section id="step3" class="hidden">
+    <div class="eyebrow">03 — Pick a time</div><div class="progress"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+    <h1>When?</h1><p>What time would work best for you?</p>
+    <div class="field"><label for="time">Preferred time</label><select id="time"><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option><option>I'm flexible</option></select></div>
+    <div class="field"><label for="note">Anything else? (optional)</label><textarea id="note" rows="2" placeholder="A little note, if you want…" maxlength="300"></textarea></div>
+    <div class="nav"><button class="back" onclick="go(2)">← Back</button><button class="primary" onclick="submitAnswers()">Send my answer ♡</button></div>
+    <div class="notice" id="submitError"></div>
+  </section>
+
+  <section id="step4" class="hidden">
+    <div class="eyebrow">A little something begins</div><div class="heart">♡</div>
+    <h1>It's a date.<br>Well, almost.</h1>
+    <p>Your answer has been sent. Thank you for giving this little idea a chance. I'll be in touch soon.</p>
+    <div class="small">Have a lovely day.</div>
+  </section>
+
+  <section id="step5" class="hidden">
+    <div class="eyebrow">Thank you for being honest</div><div class="heart">♡</div>
+    <h1>No worries.</h1><p>Thanks for considering it. No pressure, and wishing you a lovely day.</p>
+  </section>
+</main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPvAYivx9ub7oeAgFNO_PGy-NO-i7VoG0_9MIPnt5vKwc_5pNi1qKNQobO4HSVjr7R/exec";
+function go(n){for(let i=0;i<=5;i++)document.getElementById('step'+i).classList.toggle('hidden',i!==n)}
+function noThanks(){go(5)}
+function nextFromDate(){const d=document.getElementById('date').value;document.getElementById('dateError').textContent=d?'':'Please choose a date first.';if(d)go(2)}
+function nextFromPlace(){const p=document.getElementById('place').value.trim();document.getElementById('placeError').textContent=p?'':'Please enter a place (or write “You choose”).';if(p)go(3)}
+async function submitAnswers(){
+ const error=document.getElementById('submitError');
+ const data={date:document.getElementById('date').value,place:document.getElementById('place').value.trim(),time:document.getElementById('time').value,note:document.getElementById('note').value.trim(),submittedAt:new Date().toISOString()};
+ if(!data.time){error.textContent='Please choose a time.';return}
+ if(SCRIPT_URL.includes('PASTE_YOUR')){error.textContent='The response inbox has not been connected yet. Ask the website owner to finish the Google Sheets setup.';return}
+ error.textContent='Sending…';
+ try{
+   await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+   go(4);
+ }catch(e){error.textContent='Could not send right now. Please try again.'}
+}
+</script>
+</body></html>
